@@ -35,7 +35,15 @@
       *::before,
       *::after {
         box-sizing: border-box;
-        -webkit-tap-highlight-color: transparent;
+        -webkit-tap-highlight-color: transparent !important;
+        -webkit-touch-callout: none;
+      }
+
+      button {
+        touch-action: manipulation;
+        transform: translateZ(0);
+        backface-visibility: hidden;
+        -webkit-backface-visibility: hidden;
       }
 
       html,
@@ -54,9 +62,24 @@
         touch-action: pan-y;
       }
 
+      /* 獨立背景合成層：隔離星空、雪花、月亮與聖誕樹，避免點擊按鈕時連帶重繪 */
+      #bg-layer {
+        position: fixed;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100vh;
+        z-index: 0;
+        pointer-events: none;
+        contain: strict;
+        transform: translateZ(0);
+        -webkit-backface-visibility: hidden;
+        backface-visibility: hidden;
+      }
+
       /* Full-screen particle, snow wave, shooting stars & sleigh canvas */
       #winter-canvas {
-        position: fixed;
+        position: absolute;
         inset: 0;
         width: 100%;
         height: 100%;
@@ -69,7 +92,7 @@
 
       /* 固定夜景漸層與遠景星芒（替代 body background-attachment: fixed，避免手機滑動重繪掉幀） */
       .sky-glow {
-        position: fixed;
+        position: absolute;
         inset: 0;
         pointer-events: none;
         z-index: 0;
@@ -90,7 +113,7 @@
 
       /* 極光流動光帶與聖誕星雲微光（純徑向漸層 + GPU translate3d，零 blur 濾鏡） */
       .aurora-layer {
-        position: fixed;
+        position: absolute;
         inset: 0;
         pointer-events: none;
         z-index: 1;
@@ -168,7 +191,7 @@
 
       /* 遠處朦朧雪山剪影 */
       .distant-mountains {
-        position: fixed;
+        position: absolute;
         left: 0;
         right: 0;
         bottom: 0;
@@ -186,7 +209,7 @@
 
       /* ==================== 互動 B：背景隱藏機關彩蛋（立體金色大月亮 & 兩側立體聖誕樹） ==================== */
       .bg-interactive-layer {
-        position: fixed;
+        position: absolute;
         inset: 0;
         pointer-events: none;
         z-index: 3;
@@ -208,7 +231,7 @@
         display: flex;
         align-items: center;
         justify-content: center;
-        transition: transform 0.28s cubic-bezier(0.16, 1, 0.3, 1);
+        transition: transform 0.15s ease;
       }
 
       @media (min-width: 540px) {
@@ -255,11 +278,11 @@
       }
 
       .moon-egg-btn:hover {
-        transform: translate3d(0, 0, 0) scale3d(1.06, 1.06, 1);
+        transform: translateZ(0) scale(1.04);
       }
 
       .moon-egg-btn:active {
-        transform: translate3d(0, 0, 0) scale3d(0.95, 0.95, 1);
+        transform: translateZ(0) scale(0.97);
       }
 
       .moon-egg-btn.is-flashing {
@@ -284,7 +307,7 @@
         display: flex;
         align-items: flex-end;
         justify-content: center;
-        transition: transform 0.25s cubic-bezier(0.16, 1, 0.3, 1);
+        transition: transform 0.15s ease;
       }
 
       .tree-egg-left {
@@ -334,11 +357,11 @@
       }
 
       .tree-egg-btn:hover {
-        transform: translate3d(0, -3px, 0);
+        transform: translateZ(0) translateY(-2px);
       }
 
       .tree-egg-btn:active {
-        transform: translate3d(0, 0, 0) scale3d(0.97, 0.97, 1);
+        transform: translateZ(0) scale(0.97);
       }
 
       .tree-svg {
@@ -406,28 +429,44 @@
         height: 48px;
         border-radius: 50%;
         border: 1px solid rgba(250, 223, 152, 0.72);
-        background: linear-gradient(145deg, rgba(16, 32, 66, 0.92), rgba(10, 20, 44, 0.94));
+        background: linear-gradient(145deg, rgba(16, 32, 66, 0.94), rgba(10, 20, 44, 0.96));
         color: #fae4a8;
         cursor: pointer;
         display: flex;
         align-items: center;
         justify-content: center;
         box-shadow: 0 6px 16px rgba(3, 8, 20, 0.42);
-        transition: transform 0.2s cubic-bezier(0.16, 1, 0.3, 1);
+        transition: transform 0.15s ease;
+      }
+
+      .music-box-btn::before {
+        content: "";
+        position: absolute;
+        inset: 0;
+        border-radius: 50%;
+        background: linear-gradient(145deg, rgba(168, 32, 49, 0.95), rgba(110, 16, 28, 0.96));
+        border: 1px solid rgba(255, 232, 168, 0.92);
+        opacity: 0;
+        pointer-events: none;
+        transition: opacity 0.2s ease;
+      }
+
+      .music-box-btn .bell-svg,
+      .music-box-btn .music-note-dot {
+        position: relative;
+        z-index: 1;
       }
 
       .music-box-btn:hover {
-        transform: translate3d(0, 0, 0) scale3d(1.06, 1.06, 1);
+        transform: translateZ(0) scale(1.04);
       }
 
       .music-box-btn:active {
-        transform: translate3d(0, 0, 0) scale3d(0.94, 0.94, 1);
+        transform: translateZ(0) scale(0.97);
       }
 
-      .music-box-btn.is-playing {
-        background: linear-gradient(145deg, rgba(168, 32, 49, 0.94), rgba(110, 16, 28, 0.95));
-        border-color: rgba(255, 232, 168, 0.94);
-        box-shadow: 0 6px 20px rgba(3, 8, 20, 0.48);
+      .music-box-btn.is-playing::before {
+        opacity: 1;
       }
 
       .music-box-btn.is-playing .bell-svg {
@@ -469,8 +508,9 @@
         pointer-events: none;
         z-index: 20;
         overflow: hidden;
+        contain: strict;
         opacity: 0;
-        transform: translate3d(0, 0, 0);
+        transform: translateZ(0);
         transition: opacity 0.95s cubic-bezier(0.22, 1, 0.36, 1);
       }
 
@@ -631,7 +671,7 @@
       /* ==================== 主舞台佈局 ==================== */
       .stage {
         position: relative;
-        z-index: 4;
+        z-index: 1;
         min-height: 100dvh;
         width: 100%;
         display: flex;
@@ -996,7 +1036,7 @@
         box-shadow:
           0 10px 24px rgba(0, 0, 0, 0.42),
           inset 0 1px 1px rgba(255, 240, 200, 0.45);
-        transition: transform 0.18s cubic-bezier(0.16, 1, 0.3, 1), opacity 0.3s ease;
+        transition: transform 0.15s ease, opacity 0.25s ease;
         animation: btnGlow 3.2s ease-in-out infinite;
         white-space: nowrap;
       }
@@ -1033,11 +1073,11 @@
       }
 
       .open-gift-btn:hover {
-        transform: translate3d(0, -2px, 0);
+        transform: translateZ(0) translateY(-1px);
       }
 
       .open-gift-btn:active {
-        transform: translate3d(0, 0, 0) scale3d(0.97, 0.97, 1);
+        transform: translateZ(0) scale(0.97);
       }
 
       /* ==================== 第二幕：米白色半透明絲絨質感信紙（移除 backdrop-filter 改為高質感漸層＋金框） ==================== */
@@ -1088,9 +1128,11 @@
 
       .letter-card {
         position: relative;
+        z-index: 1;
         width: 100%;
         overflow: hidden;
         isolation: isolate;
+        contain: layout style;
         transform: translateZ(0);
         -webkit-backface-visibility: hidden;
         backface-visibility: hidden;
@@ -1300,12 +1342,11 @@
           0 6px 14px rgba(130, 86, 32, 0.09),
           inset 0 1px 0 rgba(255, 255, 255, 0.85);
         text-align: center;
-        transition: transform 0.25s cubic-bezier(0.16, 1, 0.3, 1), border-color 0.25s ease;
+        transition: transform 0.15s ease;
       }
 
       .love-stat-card:hover {
-        transform: translate3d(0, -2px, 0);
-        border-color: rgba(202, 146, 48, 0.82);
+        transform: translateZ(0) translateY(-2px);
       }
 
       @media (min-width: 480px) {
@@ -1465,11 +1506,7 @@
       .memory-card.is-shown:hover,
       .memory-card.is-shown:active,
       .memory-card.is-shown.is-lifted {
-        transform: translate3d(0, -5px, 0) rotate(0deg) scale3d(1.016, 1.016, 1);
-        border-color: rgba(212, 152, 52, 0.9);
-        box-shadow:
-          0 16px 26px rgba(88, 48, 22, 0.16),
-          inset 0 0 0 3px rgba(255, 255, 255, 0.9);
+        transform: translate3d(0, -4px, 0) rotate(0deg) scale3d(1.012, 1.012, 1);
       }
 
       /* 拍立得上方微透明金色紙膠帶 */
@@ -1603,11 +1640,10 @@
         text-align: left;
         cursor: pointer;
         box-shadow: 0 6px 14px rgba(130, 28, 40, 0.1);
-        animation: eggBreath 2.9s ease-in-out infinite;
-        will-change: transform;
+        transform: translateZ(0);
         -webkit-backface-visibility: hidden;
         backface-visibility: hidden;
-        transition: transform 0.22s cubic-bezier(0.16, 1, 0.3, 1);
+        transition: transform 0.15s ease;
       }
 
       .gift-item:nth-child(2) .gift-egg-btn {
@@ -1635,11 +1671,11 @@
       }
 
       .gift-egg-btn:hover {
-        transform: translate3d(0, -2px, 0) scale3d(1.012, 1.012, 1);
+        transform: translateZ(0) translateY(-1px);
       }
 
       .gift-egg-btn:active {
-        transform: translate3d(0, 0, 0) scale3d(0.98, 0.98, 1);
+        transform: translateZ(0) scale(0.97);
       }
 
       .gift-egg-btn:focus-visible {
@@ -1649,8 +1685,6 @@
 
       .gift-egg-btn.is-opened {
         animation: none;
-        background: rgba(252, 243, 234, 0.92);
-        border-color: rgba(184, 132, 40, 0.45);
       }
 
       .gift-egg-left {
@@ -1721,46 +1755,41 @@
         display: inline-flex;
         align-items: center;
         justify-content: center;
-        background: rgba(184, 132, 40, 0.14);
+        background: rgba(184, 132, 40, 0.16);
         color: currentColor;
-        transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1), background 0.25s ease;
+        transition: transform 0.15s ease;
       }
 
       .gift-egg-btn.is-open .gift-chevron {
-        transform: rotate(180deg);
-        background: rgba(184, 132, 40, 0.25);
+        transform: translateZ(0) rotate(180deg);
       }
 
       .secret-note-shell {
         width: 100%;
-        display: grid;
-        grid-template-rows: 0fr;
-        opacity: 0;
-        margin-top: 0;
-        transition:
-          grid-template-rows 0.65s cubic-bezier(0.22, 1, 0.36, 1),
-          opacity 0.55s ease 0.08s,
-          margin-top 0.55s cubic-bezier(0.22, 1, 0.36, 1);
-      }
-
-      .secret-note-shell.is-open {
-        grid-template-rows: 1fr;
-        opacity: 1;
+        display: none;
         margin-top: 10px;
       }
 
-      .secret-note-inner {
-        overflow: hidden;
-        min-height: 0;
-        transform-origin: top center;
-        transform: translate3d(0, -6px, 0) scale3d(0.985, 0.985, 1);
-        -webkit-backface-visibility: hidden;
-        backface-visibility: hidden;
-        transition: transform 0.48s cubic-bezier(0.22, 1, 0.36, 1);
+      .secret-note-shell.is-open {
+        display: block;
       }
 
-      .secret-note-shell.is-open .secret-note-inner {
-        transform: translate3d(0, 0, 0) scale3d(1, 1, 1);
+      .secret-note-inner {
+        min-height: 0;
+      }
+
+      @keyframes giftTextFadeIn {
+        from {
+          opacity: 0;
+        }
+        to {
+          opacity: 1;
+        }
+      }
+
+      .secret-note-shell.is-open .gift-coupon-body,
+      .secret-note-shell.is-open .secret-note-body {
+        animation: giftTextFadeIn 0.2s ease both;
       }
 
       /* 票券型禮物卡共用樣式（禮物一 & 禮物二） */
@@ -2024,7 +2053,6 @@
         align-items: center;
         gap: 8px;
         margin-bottom: 0;
-        transition: margin-bottom 0.3s ease;
       }
 
       .santa-plea-wrap.has-plea {
@@ -2151,15 +2179,15 @@
         -webkit-backface-visibility: hidden;
         backface-visibility: hidden;
         transform: translateZ(0) scale(var(--love-scale));
-        transition: transform 0.25s ease;
+        transition: transform 0.15s ease;
       }
 
       .santa-btn-love:hover {
-        transform: translate3d(0, -2px, 0) scale(calc(var(--love-scale) * 1.03));
+        transform: translateZ(0) scale(calc(var(--love-scale) * 1.03));
       }
 
       .santa-btn-love:active {
-        transform: translateZ(0) scale(calc(var(--love-scale) * 0.95));
+        transform: translateZ(0) scale(calc(var(--love-scale) * 0.97));
       }
 
       .santa-btn-think {
@@ -2167,23 +2195,22 @@
         padding: 9px 18px;
         border-radius: 999px;
         border: 1px solid rgba(154, 134, 122, 0.48);
-        background: rgba(244, 238, 232, 0.88);
+        background: rgba(244, 238, 232, 0.92);
         color: #6b5b52;
         font-family: inherit;
         font-size: 0.9rem;
         font-weight: 500;
         letter-spacing: 0.02em;
         cursor: pointer;
-        transition: transform 0.2s ease, background 0.22s ease, color 0.22s ease;
+        transition: transform 0.15s ease;
       }
 
       .santa-btn-think:hover {
-        background: rgba(238, 230, 222, 0.96);
-        color: #54453d;
+        transform: translateZ(0) scale(1.02);
       }
 
       .santa-btn-think:active {
-        transform: translate3d(0, 0, 0) scale3d(0.95, 0.95, 1);
+        transform: translateZ(0) scale(0.97);
       }
 
       .santa-btn-think.is-wobble-a {
@@ -2214,45 +2241,29 @@
         outline-offset: 3px;
       }
 
-      /* 確認後的信紙金光餘韻 */
+      /* 確認後維持信紙底色不變，避免手機點擊瞬間整張信紙閃爍 */
       .letter-card.has-confirmed-love {
-        border-color: rgba(242, 198, 96, 0.92);
-        background:
-          radial-gradient(circle at 50% 85%, rgba(255, 232, 158, 0.26), transparent 54%),
-          radial-gradient(circle at 12% 8%, rgba(255, 255, 255, 0.56), transparent 44%),
-          linear-gradient(180deg, rgba(254, 249, 240, 0.93) 0%, rgba(248, 238, 218, 0.91) 100%);
+        contain: layout style;
       }
 
       /* ==================== 4. 契約生效紀念小卡（截圖珍藏版） ==================== */
       .contract-card-shell {
         width: 100%;
-        display: grid;
-        grid-template-rows: 0fr;
-        opacity: 0;
-        margin-top: 0;
-        transition:
-          grid-template-rows 0.78s cubic-bezier(0.22, 1, 0.36, 1),
-          opacity 0.72s ease 0.12s,
-          margin-top 0.65s cubic-bezier(0.22, 1, 0.36, 1);
+        display: none;
+        margin-top: 14px;
       }
 
       .contract-card-shell.is-shown {
-        grid-template-rows: 1fr;
-        opacity: 1;
-        margin-top: 18px;
+        display: block;
       }
 
       .contract-card-inner {
-        overflow: hidden;
         min-height: 0;
-        transform: translate3d(0, 12px, 0) scale3d(0.96, 0.96, 1);
-        -webkit-backface-visibility: hidden;
-        backface-visibility: hidden;
-        transition: transform 0.65s cubic-bezier(0.22, 1, 0.36, 1) 0.08s;
       }
 
-      .contract-card-shell.is-shown .contract-card-inner {
-        transform: translate3d(0, 0, 0) scale3d(1, 1, 1);
+      .contract-card-shell.is-shown .contract-card-title,
+      .contract-card-shell.is-shown .contract-card-desc {
+        animation: giftTextFadeIn 0.28s ease both;
       }
 
       .contract-card {
@@ -2325,6 +2336,8 @@
         inset: 0;
         pointer-events: none;
         overflow: hidden;
+        contain: strict;
+        transform: translateZ(0);
       }
 
       .burst-layer {
@@ -2425,6 +2438,7 @@
     </style>
   </head>
   <body>
+    <div id="bg-layer">
     <div class="sky-glow" aria-hidden="true"></div>
     <div class="aurora-layer" aria-hidden="true">
       <div class="aurora-ribbon aurora-ribbon-1"></div>
@@ -2732,6 +2746,7 @@
           </g>
         </svg>
       </button>
+    </div>
     </div>
 
     <!-- ==================== 互動 C：右上角聖誕八音盒按鈕 ==================== -->
@@ -4787,13 +4802,6 @@
               var by = rect.top + rect.height / 2;
               var mode = idx === 2 ? "grand" : idx === 1 ? "celebration" : "hearts";
               spawnBurst(bx, by, 14, mode);
-
-              setTimeout(function () {
-                panel.scrollIntoView({
-                  behavior: prefersReducedMotion ? "auto" : "smooth",
-                  block: "nearest"
-                });
-              }, 480);
             }
           });
         });
@@ -4885,12 +4893,6 @@
             if (contractCardShell) {
               contractCardShell.classList.add("is-shown");
               contractCardShell.setAttribute("aria-hidden", "false");
-              setTimeout(function () {
-                contractCardShell.scrollIntoView({
-                  behavior: prefersReducedMotion ? "auto" : "smooth",
-                  block: "nearest"
-                });
-              }, 480);
             }
           }, prefersReducedMotion ? 0 : 320);
         });

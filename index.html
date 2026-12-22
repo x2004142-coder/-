@@ -2192,7 +2192,7 @@
       }
 
       /* 確認後的信紙金光餘韻 */
-      .letter-card.has-infused-signature {
+      .letter-card.has-confirmed-love {
         border-color: rgba(242, 198, 96, 0.92);
         background:
           radial-gradient(circle at 50% 85%, rgba(255, 232, 158, 0.26), transparent 54%),
@@ -3284,7 +3284,7 @@
           <section id="santa-confirm-section" class="santa-confirm-section" aria-label="聖誕老人的最終確認">
             <div id="santa-confirm-prompt" class="santa-confirm-prompt">
               <div class="santa-confirm-badge" aria-hidden="true">🎅 聖誕老人的最終確認</div>
-              <h2 class="santa-confirm-question">🎅 聖誕老人認真地看著妳問：<br />「夏淼，那妳愛不愛妳的男朋友呢？」</h2>
+              <h2 class="santa-confirm-question">🎅 聖誕老人認真地看著妳問：<br />『夏淼，那妳愛不愛妳的男朋友呢？』</h2>
 
               <div id="santa-plea-wrap" class="santa-plea-wrap" aria-live="polite">
                 <div id="santa-plea-bubble" class="santa-plea-bubble" style="display: none;"></div>
@@ -4849,7 +4849,7 @@
           santaConfirmPrompt.classList.add("is-hidden");
           setTimeout(function () {
             santaConfirmPrompt.style.display = "none";
-            letterCard.classList.add("has-infused-signature");
+            letterCard.classList.add("has-confirmed-love");
             if (contractCardShell) {
               contractCardShell.classList.add("is-shown");
               contractCardShell.setAttribute("aria-hidden", "false");

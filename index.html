@@ -62,7 +62,9 @@
         height: 100%;
         pointer-events: none;
         z-index: 2;
-        transform: translate3d(0, 0, 0);
+        transform: translateZ(0);
+        -webkit-backface-visibility: hidden;
+        backface-visibility: hidden;
       }
 
       /* 固定夜景漸層與遠景星芒（替代 body background-attachment: fixed，避免手機滑動重繪掉幀） */
@@ -93,7 +95,9 @@
         pointer-events: none;
         z-index: 1;
         overflow: hidden;
-        transform: translate3d(0, 0, 0);
+        transform: translateZ(0);
+        -webkit-backface-visibility: hidden;
+        backface-visibility: hidden;
       }
 
       .aurora-ribbon {
@@ -102,6 +106,8 @@
         width: 156%;
         border-radius: 50%;
         will-change: transform, opacity;
+        -webkit-backface-visibility: hidden;
+        backface-visibility: hidden;
       }
 
       .aurora-ribbon-1 {
@@ -1084,12 +1090,16 @@
         position: relative;
         width: 100%;
         overflow: hidden;
-        /* 高質感半透明米白絲絨漸層底色＋溫暖金色細邊框（零 backdrop-filter，手機滑動極致流暢） */
+        isolation: isolate;
+        transform: translateZ(0);
+        -webkit-backface-visibility: hidden;
+        backface-visibility: hidden;
+        /* 高質感近不透明米白絲絨漸層底色＋溫暖金色細邊框（零 backdrop-filter，消除手機重繪閃爍） */
         background:
           radial-gradient(circle at 12% 8%, rgba(255, 255, 255, 0.55), transparent 44%),
           radial-gradient(circle at 88% 12%, rgba(245, 159, 176, 0.14), transparent 42%),
           radial-gradient(circle at 86% 92%, rgba(235, 206, 158, 0.24), transparent 48%),
-          linear-gradient(180deg, rgba(253, 248, 240, 0.92) 0%, rgba(246, 236, 220, 0.9) 100%);
+          linear-gradient(180deg, rgba(253, 248, 240, 0.96) 0%, rgba(247, 238, 222, 0.95) 100%);
         color: var(--ink-main);
         border-radius: 22px;
         padding: 62px 26px 38px;
@@ -1420,7 +1430,7 @@
         border-radius: 14px;
         border: 1px solid rgba(214, 178, 122, 0.62);
         background:
-          linear-gradient(180deg, rgba(255, 253, 249, 0.96) 0%, rgba(252, 245, 234, 0.94) 100%);
+          linear-gradient(180deg, rgba(255, 253, 249, 0.98) 0%, rgba(252, 245, 234, 0.96) 100%);
         box-shadow:
           0 10px 20px rgba(72, 44, 18, 0.1),
           inset 0 0 0 3px rgba(255, 255, 255, 0.72),
@@ -1428,11 +1438,11 @@
         cursor: pointer;
         opacity: 0;
         transform: translate3d(0, 16px, 0) rotate(var(--card-tilt, 0deg));
+        -webkit-backface-visibility: hidden;
+        backface-visibility: hidden;
         transition:
-          opacity 0.75s cubic-bezier(0.22, 1, 0.36, 1),
-          transform 0.36s cubic-bezier(0.22, 1, 0.36, 1),
-          border-color 0.25s ease,
-          box-shadow 0.3s ease;
+          opacity 0.7s cubic-bezier(0.22, 1, 0.36, 1),
+          transform 0.32s cubic-bezier(0.22, 1, 0.36, 1);
       }
 
       .memory-card:nth-child(1) {
@@ -1571,7 +1581,6 @@
 
       .gift-item {
         width: 100%;
-        perspective: 760px;
       }
 
       .gift-egg-btn {
@@ -1585,7 +1594,7 @@
         padding: 12px 15px;
         border-radius: 15px;
         border: 1px solid rgba(196, 42, 62, 0.3);
-        background: linear-gradient(145deg, rgba(255, 246, 240, 0.96), rgba(252, 232, 224, 0.94));
+        background: linear-gradient(145deg, rgba(255, 246, 240, 0.98), rgba(252, 232, 224, 0.96));
         color: #7d1522;
         font-family: inherit;
         font-size: 0.93rem;
@@ -1595,7 +1604,10 @@
         cursor: pointer;
         box-shadow: 0 6px 14px rgba(130, 28, 40, 0.1);
         animation: eggBreath 2.9s ease-in-out infinite;
-        transition: transform 0.22s cubic-bezier(0.16, 1, 0.3, 1), background 0.25s ease, border-color 0.25s ease;
+        will-change: transform;
+        -webkit-backface-visibility: hidden;
+        backface-visibility: hidden;
+        transition: transform 0.22s cubic-bezier(0.16, 1, 0.3, 1);
       }
 
       .gift-item:nth-child(2) .gift-egg-btn {
@@ -1739,13 +1751,16 @@
 
       .secret-note-inner {
         overflow: hidden;
+        min-height: 0;
         transform-origin: top center;
-        transform: rotateX(-16deg) translate3d(0, -6px, 0);
-        transition: transform 0.65s cubic-bezier(0.22, 1, 0.36, 1);
+        transform: translate3d(0, -6px, 0) scale3d(0.985, 0.985, 1);
+        -webkit-backface-visibility: hidden;
+        backface-visibility: hidden;
+        transition: transform 0.48s cubic-bezier(0.22, 1, 0.36, 1);
       }
 
       .secret-note-shell.is-open .secret-note-inner {
-        transform: rotateX(0deg) translate3d(0, 0, 0);
+        transform: translate3d(0, 0, 0) scale3d(1, 1, 1);
       }
 
       /* 票券型禮物卡共用樣式（禮物一 & 禮物二） */
@@ -1950,7 +1965,9 @@
         align-items: center;
         opacity: 0;
         transform: translate3d(0, 14px, 0);
-        transition: opacity 0.85s ease, transform 0.85s ease;
+        -webkit-backface-visibility: hidden;
+        backface-visibility: hidden;
+        transition: opacity 0.75s ease, transform 0.75s ease;
       }
 
       .santa-confirm-section.is-shown {
@@ -2020,7 +2037,7 @@
         padding: 12px 18px;
         border-radius: 18px;
         border: 1.5px solid rgba(214, 152, 68, 0.65);
-        background: linear-gradient(145deg, rgba(255, 251, 244, 0.98), rgba(254, 236, 230, 0.95));
+        background: linear-gradient(145deg, rgba(255, 251, 244, 0.99), rgba(254, 236, 230, 0.98));
         box-shadow: 0 8px 18px rgba(122, 34, 42, 0.14);
         font-size: 0.96rem;
         font-weight: 700;
@@ -2028,6 +2045,9 @@
         letter-spacing: 0.02em;
         color: #8a1f2d;
         transform-origin: bottom center;
+        will-change: transform, opacity;
+        -webkit-backface-visibility: hidden;
+        backface-visibility: hidden;
       }
 
       .santa-plea-bubble::after {
@@ -2127,16 +2147,19 @@
         box-shadow:
           0 8px 18px rgba(124, 22, 34, 0.26),
           inset 0 1px 0 rgba(255, 244, 214, 0.5);
-        transform: translate3d(0, 0, 0) scale3d(var(--love-scale), var(--love-scale), 1);
-        transition: transform 0.32s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.25s ease;
+        will-change: transform;
+        -webkit-backface-visibility: hidden;
+        backface-visibility: hidden;
+        transform: translateZ(0) scale(var(--love-scale));
+        transition: transform 0.25s ease;
       }
 
       .santa-btn-love:hover {
-        transform: translate3d(0, -2px, 0) scale3d(calc(var(--love-scale) * 1.03), calc(var(--love-scale) * 1.03), 1);
+        transform: translate3d(0, -2px, 0) scale(calc(var(--love-scale) * 1.03));
       }
 
       .santa-btn-love:active {
-        transform: translate3d(0, 0, 0) scale3d(calc(var(--love-scale) * 0.95), calc(var(--love-scale) * 0.95), 1);
+        transform: translateZ(0) scale(calc(var(--love-scale) * 0.95));
       }
 
       .santa-btn-think {
@@ -2221,8 +2244,11 @@
 
       .contract-card-inner {
         overflow: hidden;
+        min-height: 0;
         transform: translate3d(0, 12px, 0) scale3d(0.96, 0.96, 1);
-        transition: transform 0.75s cubic-bezier(0.22, 1, 0.36, 1) 0.1s;
+        -webkit-backface-visibility: hidden;
+        backface-visibility: hidden;
+        transition: transform 0.65s cubic-bezier(0.22, 1, 0.36, 1) 0.08s;
       }
 
       .contract-card-shell.is-shown .contract-card-inner {
@@ -2315,6 +2341,9 @@
         left: 0;
         pointer-events: none;
         will-change: transform, opacity;
+        transform: translateZ(0);
+        -webkit-backface-visibility: hidden;
+        backface-visibility: hidden;
       }
 
       .egg-speech-bubble {
@@ -2322,7 +2351,7 @@
         max-width: min(260px, calc(100vw - 32px));
         padding: 10px 16px;
         border-radius: 18px;
-        background: linear-gradient(145deg, rgba(255, 250, 240, 0.97), rgba(253, 236, 230, 0.96));
+        background: linear-gradient(145deg, rgba(255, 250, 240, 0.98), rgba(253, 236, 230, 0.97));
         border: 1px solid rgba(223, 177, 91, 0.85);
         color: #7d1522;
         font-size: 0.92rem;
@@ -2332,6 +2361,8 @@
         white-space: nowrap;
         box-shadow: 0 8px 20px rgba(4, 10, 24, 0.36);
         will-change: transform, opacity;
+        -webkit-backface-visibility: hidden;
+        backface-visibility: hidden;
       }
 
       @media (prefers-reduced-motion: reduce) {
@@ -3520,11 +3551,11 @@
 
         function createParticles() {
           var isSmall = width < 640;
-          // 手機版嚴格控制飄落/漂浮粒子總數在 35~45 顆以內（雪花24 + 櫻花8 + 愛心8 = 40 顆）
-          var starCount = isSmall ? 22 : 30;
-          var snowCount = isSmall ? 24 : 32;
-          var sakuraCount = isSmall ? 8 : 10;
-          var heartCount = isSmall ? 8 : 10;
+          // 手機版嚴格控制背景粒子總數在 25~35 顆以內（閃星8 + 雪花16 + 櫻花5 + 愛心5 = 34 顆）
+          var starCount = isSmall ? 8 : 14;
+          var snowCount = isSmall ? 16 : 20;
+          var sakuraCount = isSmall ? 5 : 6;
+          var heartCount = isSmall ? 5 : 6;
 
           initSnowBank();
 
@@ -4069,15 +4100,16 @@
           if (prefersReducedMotion) return;
 
           var isSmall = window.innerWidth < 640;
-          // 嚴格控制每次粒子數量，點擊煙火控制在 10~15 顆，盛大演出也控制在手機友善上限內
+          // 嚴格控制每次粒子數量，點擊與盛大演出總存在節點上限 <= 40 顆
+          var MAX_BURST_NODES = 38;
           var count = mode === "tap"
-            ? Math.min(14, Math.max(10, requestedCount))
+            ? Math.min(12, Math.max(10, requestedCount))
             : isSmall
-              ? Math.min(15, requestedCount)
-              : Math.min(20, requestedCount);
+              ? Math.min(14, requestedCount)
+              : Math.min(18, requestedCount);
 
-          // 防止連續快速連點造成過多 DOM 同時存在
-          while (burstLayer.childElementCount > 40 && burstLayer.firstChild) {
+          // 防止連續快速連點造成過多 DOM 同時存在，保留安全上限 40 顆以內
+          while (burstLayer.childElementCount + count + 1 > MAX_BURST_NODES && burstLayer.firstChild) {
             burstLayer.removeChild(burstLayer.firstChild);
           }
 
@@ -4181,7 +4213,7 @@
               };
               anim.onfinish = cleanup;
               anim.oncancel = cleanup;
-              setTimeout(cleanup, dur + 120);
+              setTimeout(cleanup, Math.min(2400, dur + 150));
             })(el, duration);
           }
         }
@@ -4761,7 +4793,7 @@
                   behavior: prefersReducedMotion ? "auto" : "smooth",
                   block: "nearest"
                 });
-              }, 260);
+              }, 480);
             }
           });
         });
@@ -4837,13 +4869,13 @@
           var cx = rect.left + rect.width / 2;
           var cy = rect.top + rect.height / 2;
 
-          // 華麗金色光塵與愛心飛散特效
-          spawnBurst(cx, cy, 15, "grand");
+          // 華麗金色光塵與愛心飛散特效（總數嚴格控制在 40 顆以內）
+          spawnBurst(cx, cy, 14, "grand");
           setTimeout(function () {
-            spawnBurst(cx - 48, cy - 22, 12, "hearts");
+            spawnBurst(cx - 44, cy - 20, 12, "hearts");
           }, 180);
           setTimeout(function () {
-            spawnBurst(cx + 48, cy - 26, 12, "celebration");
+            spawnBurst(cx + 44, cy - 24, 12, "celebration");
           }, 360);
 
           santaConfirmPrompt.classList.add("is-hidden");
@@ -4858,7 +4890,7 @@
                   behavior: prefersReducedMotion ? "auto" : "smooth",
                   block: "nearest"
                 });
-              }, 260);
+              }, 480);
             }
           }, prefersReducedMotion ? 0 : 320);
         });

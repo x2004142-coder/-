@@ -2329,6 +2329,100 @@
         color: #9a661a;
       }
 
+      /* 獨立第二小方塊：夜間靜謐暖色調睡前小叮嚀（零毛玻璃、GPU 鎖定、零閃爍） */
+      .goodnight-card {
+        position: relative;
+        overflow: hidden;
+        contain: layout style;
+        transform: translateZ(0);
+        -webkit-backface-visibility: hidden;
+        backface-visibility: hidden;
+        margin-top: 16px;
+        border-radius: 18px;
+        padding: 22px 18px 20px;
+        text-align: left;
+        border: 1.5px solid rgba(236, 204, 134, 0.56);
+        background:
+          radial-gradient(circle at 14% 12%, rgba(250, 224, 148, 0.16), transparent 46%),
+          radial-gradient(circle at 88% 88%, rgba(245, 168, 188, 0.13), transparent 48%),
+          linear-gradient(168deg, #1d2448 0%, #141a38 56%, #201c3c 100%);
+        box-shadow:
+          0 12px 24px rgba(14, 18, 42, 0.28),
+          inset 0 1px 0 rgba(255, 244, 214, 0.2),
+          inset 0 0 0 4px rgba(250, 228, 168, 0.08);
+        color: #f6efe2;
+      }
+
+      @media (min-width: 480px) {
+        .goodnight-card {
+          padding: 24px 24px 22px;
+        }
+      }
+
+      .goodnight-card-kicker {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: 8px;
+        margin-bottom: 10px;
+        font-family: "Cormorant Garamond", "Noto Sans TC", serif;
+        font-size: 0.72rem;
+        font-weight: 600;
+        letter-spacing: 0.18em;
+        color: rgba(250, 226, 162, 0.8);
+      }
+
+      .goodnight-card-title {
+        margin: 0 0 13px;
+        padding-bottom: 10px;
+        border-bottom: 1px dashed rgba(246, 216, 146, 0.3);
+        text-align: center;
+        font-size: clamp(1rem, 4.1vw, 1.12rem);
+        font-weight: 700;
+        line-height: 1.5;
+        letter-spacing: 0.04em;
+        color: #fce8b2;
+      }
+
+      .goodnight-card-body {
+        display: flex;
+        flex-direction: column;
+        gap: 11px;
+      }
+
+      .goodnight-card-para {
+        margin: 0;
+        font-size: 0.93rem;
+        line-height: 1.88;
+        letter-spacing: 0.025em;
+        color: rgba(248, 242, 230, 0.94);
+      }
+
+      .goodnight-card-para--closing {
+        margin-top: 2px;
+        font-weight: 500;
+        color: #fde9c6;
+      }
+
+      .goodnight-card-foot {
+        margin-top: 14px;
+        padding-top: 10px;
+        border-top: 1px dashed rgba(246, 216, 146, 0.22);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: 8px;
+        font-size: 0.74rem;
+        font-weight: 500;
+        letter-spacing: 0.1em;
+        color: rgba(248, 222, 164, 0.78);
+      }
+
+      .contract-card-shell.is-shown .goodnight-card-title,
+      .contract-card-shell.is-shown .goodnight-card-body {
+        animation: giftTextFadeIn 0.28s ease both;
+      }
+
       /* ==================== 氣泡小語 & 特效粒子層 ==================== */
       .burst-layer,
       .bubble-layer {
@@ -3145,7 +3239,7 @@
 
           <div id="letter-body" class="letter-body">
             <!-- 信件前半段 -->
-            <p class="letter-para reveal-step">小寶貝～我們在一起 526 天了欸！<br />在這個充滿聖誕氣息的特別日子裡，回頭看看我們走過的路，才發現原來我們已經牽著手走了這麼久、這麼遠了。還記得剛在一起的時候嗎？那時候的我們還在慢慢熟悉彼此的習慣，轉眼間，526 個日日夜夜就這樣過去了。這段時間裡，我們一起經歷了好多好多事——有一起開懷大笑的日常、有互相依賴的平凡瞬間，當然也有一起面對難題、一起煩惱的時候。老實說，我們也不是沒有過低潮，甚至也吵過幾次架。每次跟寶寶吵架的時候，我心裡其實都超級難過、超級慌張，很怕惹妳不開心，也很怕我們之間會有距離。雖然過程遇到很多困難，但每次吵完、冷靜下來之後，我們都還是捨不得放開對方的手，最後總是一起想辦法解決了。後來我靜下心仔細想想，才發現有些心意或許真的要透過爭吵和磨合，才會真正走進彼此心裡。就像現在的我，越來越能讀懂寶貝那些沒說出口的情緒——有時候妳只是語氣稍微變了一點，或是安靜了一下，我就大概能猜到妳在想什麼、是不是累了或委屈了，變成那種「不用多說就能明白妳的心」的默契。這種越來越懂妳的感覺，真的讓我覺得好踏實、好幸福。</p>
+            <p class="letter-para reveal-step">寶寶，聖誕快樂！🎄✨<br />其實我會選在這個時間點把這份禮物傳給妳，是因為這學期我真的忙到連時間都過得飛快，轉眼間就到了聖誕節。雖然不知道妳身邊的朋友或閨蜜是不是已經跟妳說過「聖誕快樂」了，但我還是好想試試看，自己會不會是今年第一個對妳說這句話的人——就算現在沒辦法立刻衝到妳身邊抱著妳說，也希望以後每年的聖誕節，都能讓妳想起今天的這一刻、想起有一個這麼愛妳的我正在想著妳。<br /><br />小寶貝～我們在一起 526 天了欸！<br />在這個充滿聖誕氣息的特別日子裡，回頭看看我們走過的路，才發現原來我們隔著距離、牽著手走了這麼久、這麼遠了。<br /><br />異地戀這 526 天真的好不容易。很多時候明明超級想妳，卻不能說見就見；在妳工作累到快撐不住、或是委屈難過的時候，我也只能隔著冰冷的螢幕心疼妳，連一個真實的擁抱都沒辦法立刻給妳。那種想陪伴卻碰不到彼此的無奈，有時候真的讓人覺得好酸、好無力。<br /><br />還記得剛在一起的時候嗎？那時候的我們還在慢慢熟悉彼此的習慣，也要一邊適應遠距離的節奏。這段時間裡，我們一起經歷了好多好多事——有一起開懷大笑的日常、有互相依賴的平凡瞬間，當然也有一起面對難題、一起煩惱的時候。<br /><br />老實說，加上距離的考驗，我們也不是沒有過低潮，甚至也吵過幾次架。隔著螢幕吵架真的特別難受，每次跟寶寶吵架的時候，我心裡其實都超級難過、超級慌張，很怕看不到彼此的表情會產生更多誤會，也很怕距離會把我們拉遠。雖然過程遇到很多困難，但每次吵完、冷靜下來之後，我們都還是捨不得放開對方的手，最後總是一起想辦法解決了。<br /><br />後來我靜下心仔細想想，才發現有些心意或許真的要透過爭吵和磨合，才會真正走進彼此心裡。就像現在的我，就算隔著距離，也越來越能讀懂寶貝那些沒說出口的情緒——有時候妳只是語氣稍微變了一點，或是訊息安靜了一下，我就大概能猜到妳在想什麼、是不是累了或委屈了，變成那種「不用多說就能明白妳的心」的默契。這種跨越距離、越來越懂妳的感覺，真的讓我覺得好踏實、好幸福。</p>
 
             <!-- 2. 我們的 526 天記憶碎片卡片區 -->
             <section id="memory-section" class="memory-section reveal-step" aria-label="我們的 526 天記憶碎片">
@@ -3358,6 +3452,25 @@
                     <span>🎅 聖誕老人蓋章認證</span>
                     <span>·</span>
                     <span>永遠有效</span>
+                  </div>
+                </aside>
+
+                <aside class="goodnight-card" aria-label="給最愛寶寶的睡前小叮嚀">
+                  <div class="goodnight-card-kicker" aria-hidden="true">
+                    <span>✦</span>
+                    <span>SWEET DREAMS</span>
+                    <span>✦</span>
+                  </div>
+                  <h3 class="goodnight-card-title">🌙 給最愛寶寶的睡前小叮嚀</h3>
+                  <div class="goodnight-card-body">
+                    <p class="goodnight-card-para">看完這封信、簽好這份契約之後，就趕快乖乖去睡覺吧～不准再熬夜滑手機囉！</p>
+                    <p class="goodnight-card-para">我知道寶寶看完之後心裡一定有很多想法、應該也有很多話想跟我說，但我完全不急～妳平時工作已經夠累、精神都耗光了，有什麼心裡話或想點什麼餐，都可以等妳睡飽飽、休息好了再慢慢跟我說也沒關係。</p>
+                    <p class="goodnight-card-para goodnight-card-para--closing">我會一直都在這裡等妳的，去睡覺吧我最愛的寶寶～晚安，好夢。💤❤️</p>
+                  </div>
+                  <div class="goodnight-card-foot" aria-hidden="true">
+                    <span>✦</span>
+                    <span>晚安，我最愛的夏淼</span>
+                    <span>✦</span>
                   </div>
                 </aside>
               </div>
